@@ -6,9 +6,21 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+
+    use HasApiTokens, HasFactory, Notifiable;
+
+    public function role() {
+    return $this->belongsTo(Role::class);
+}
+
+public function pendaftarans() {
+    return $this->hasMany(Pendaftaran::class);
+}
+
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
