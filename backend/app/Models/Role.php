@@ -3,11 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Role extends Model
 {
-    public function users() {
-    return $this->hasMany(User::class);
-}
+    use HasFactory;
 
+    protected $table = 'roles';
+
+    protected $fillable = [
+        'name'
+    ];
+
+    /**
+     * Relasi: satu role punya banyak user
+     */
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 }

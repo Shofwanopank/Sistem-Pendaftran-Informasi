@@ -6,21 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pendaftaran extends Model
 {
-    //
-    public function user() {
-    return $this->belongsTo(User::class);
-}
+    protected $fillable = [
+        'user_id',
+        'pelatihan_id',
+        'tanggal_daftar',
+        'status',
+    ];
 
-public function pelatihan() {
-    return $this->belongsTo(Pelatihan::class);
-}
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
-protected $fillable = [
-    'user_id',
-    'pelatihan_id',
-    'tanggal_daftar',
-    'status'
-];
-
-
+    public function pelatihan()
+    {
+        return $this->belongsTo(Pelatihan::class);
+    }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -33,6 +33,8 @@ public function pendaftarans() {
         'name',
         'email',
         'password',
+        'role_id',
+        
     ];
 
     /**
@@ -56,5 +58,10 @@ public function pendaftarans() {
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+
+        
     }
+
+    
 }
+

@@ -13,4 +13,12 @@ class Pelatihan extends Model
         'tanggal_selesai',
         'kuota'
     ];
+
+
+    public function pendaftarans()
+{
+    return $this->hasMany(Pendaftaran::class);
 }
+
+}
+

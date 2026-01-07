@@ -14,70 +14,54 @@ use App\Http\Controllers\Admin\PendaftaranAdminController;
 */
 
 // ==========================
-// AUTH (LOGIN & REGISTER)
+// AUTH
 // ==========================
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 
+
 // ==========================
-// ROUTE YANG PERLU LOGIN
+// ROUTE LOGIN WAJIB
 // ==========================
 Route::middleware('auth:sanctum')->group(function () {
 
-    // INFO USER LOGIN
-    Route::get('/me', function (Request $request) {
-        return $request->user();
-    });
+    // info user
+    Route::get('/me', fn (Request $request) => $request->user());
 
     // ======================
     // PESERTA
     // ======================
-
-    // lihat semua pelatihan
+    
     Route::get('/pelatihans', [PelatihanController::class, 'index']);
-
-    // daftar pelatihan
+    
     Route::post('/pendaftaran', [PendaftaranController::class, 'store']);
-
-    // lihat pendaftaran sendiri
+    
+    
     Route::get('/pendaftaran-saya', [PendaftaranController::class, 'myPendaftaran']);
 
     
-
     // ======================
-    // ADMIN
+    // ADMIN (SATU PINTU)
     // ======================
-    Route::middleware('role:admin')->group(function () {
+    Route::prefix('admin')
+        ->middleware('role:admin')
+        ->group(function () {
 
-         Route::get('/admin/dashboard', function () {
-        return response()->json([
-            'message' => 'Halo Admin'
-        ]);
-    });
+            // dashboard
+            Route::get('/dashboard', fn () =>
+                response()->json(['message' => 'Halo Admin'])
+            );
 
+            // pelatihan
+            Route::get('/pelatihans', [PelatihanController::class, 'index']);
+            Route::post('/pelatihans', [PelatihanController::class, 'store']);
+            Route::put('/pelatihans/{id}', [PelatihanController::class, 'update']);
+            Route::delete('/pelatihans/{id}', [PelatihanController::class, 'destroy']);
 
+            // pendaftaran
+            Route::get('/pendaftaran', [PendaftaranAdminController::class, 'index']);
+            Route::put('/pendaftaran/{id}', [PendaftaranAdminController::class, 'seleksi']);
+        });
 });
-        
-
-        // lihat semua pendaftaran
-        Route::get('/admin/pendaftaran', [PendaftaranAdminController::class, 'index']);
-        
-
-        // seleksi peserta (terima / tolak)
-        Route::put('/admin/pendaftaran/{id}', [PendaftaranAdminController::class, 'seleksi']);
-    });
-
-    Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
-
-    Route::get('/pelatihans', [PelatihanController::class, 'index']);
-    Route::post('/pelatihans', [PelatihanController::class, 'store']);
-    Route::put('/pelatihans/{id}', [PelatihanController::class, 'update']);
-    Route::delete('/pelatihans/{id}', [PelatihanController::class, 'destroy']);
-
-});
-
-    
-
-    
